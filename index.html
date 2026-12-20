@@ -601,7 +601,13 @@ footer.ft{background:linear-gradient(to bottom,#120a0d 0%,#0e080a 100%)}
 @media (max-width:380px){.kb-toc button{font-size:12.5px}.kb-kh span{font-size:12px}.kb-g b{font-size:15px}.kb-g small{font-size:13px}.kb-ft p{max-width:24ch}}
 @media (prefers-reduced-motion:reduce){.kb-tuer{display:none}}
 </style>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style></head>
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="faktur1-20-12">/* 20.12 Julia: Faktur 1 (Putz) auf allen Bloecken bis zum Fuss, im dunklen Ton der Seite (Rezept wie Sushi Momo) */
+#hero,#beides.pad,#theke.pad,#karte.pad,#boxen.pad,#stimmen.pad,#besuch.pad,footer.ft{isolation:isolate}
+footer.ft{position:relative}
+#hero::before,#beides.pad::before,#theke.pad::before,#karte.pad::before,#boxen.pad::before,#stimmen.pad::before,#besuch.pad::before,footer.ft::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+ background:url(img/bg_putz.webp) 0 0/640px 640px repeat;mix-blend-mode:soft-light;opacity:.9;filter:grayscale(1) brightness(.533) contrast(6)}
+</style>
+</head>
 <body>
 
 
