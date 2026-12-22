@@ -601,13 +601,13 @@ footer.ft{background:linear-gradient(to bottom,#120a0d 0%,#0e080a 100%)}
 @media (max-width:380px){.kb-toc button{font-size:12.5px}.kb-kh span{font-size:12px}.kb-g b{font-size:15px}.kb-g small{font-size:13px}.kb-ft p{max-width:24ch}}
 @media (prefers-reduced-motion:reduce){.kb-tuer{display:none}}
 </style>
-<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="faktur1-20-12">/* 20.12 Julia: Faktur 1 (Putz) auf allen Bloecken bis zum Fuss, im dunklen Ton der Seite (Rezept wie Sushi Momo) */
+<style id="jr-fuss-css">/* 06.12 Julia: Fusszeile mit Link zu uns statt Entwurf-Leiste */.jr-fuss a{color:inherit!important;text-decoration:underline!important;text-decoration-thickness:1px!important;text-underline-offset:2px!important;border:0!important;background:none!important;box-shadow:none!important}.jr-fuss a{white-space:nowrap}.jr-fuss a:hover{opacity:.75}.jr-fuss-z{display:block;width:100%;flex-basis:100%;text-align:center;font-size:13px;line-height:1.5;padding:10px 16px 12px}</style><style id="faktur1-20-12">/* 20.12 Julia: Faktur 1 (Putz) auf allen Bloecken bis zum Fuss, im dunklen Ton der Seite */
 #beides.pad,#theke.pad,#karte.pad,#boxen.pad,#stimmen.pad,#besuch.pad,footer.ft{isolation:isolate}
 footer.ft{position:relative}
 #beides.pad::before,#theke.pad::before,#karte.pad::before,#boxen.pad::before,#stimmen.pad::before,#besuch.pad::before,footer.ft::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
  background:url(img/bg_putz.webp) 0 0/640px 640px repeat;mix-blend-mode:soft-light;opacity:.9;filter:grayscale(1) brightness(.533) contrast(6)}
 </style>
-<style id="erster-momo-21-12">/* 21.12 Julia: erster Bildschirm direkt aus Sushi Momo (Stand 09.12), Schnitt Sushi -> Momo */
+<style id="erster-momo-21-12">/* 21.12 Julia: erster Bildschirm */
 #hero{--disp:"Dela Gothic One","Arial Black",system-ui,sans-serif;--sans:"Zen Kaku Gothic New",system-ui,-apple-system,sans-serif;font-family:var(--sans)}
 #hero{position:relative;height:100vh;height:100svh;min-height:620px;overflow:hidden;background:radial-gradient(70% 45% at 50% 72%,rgba(122,34,50,.22),rgba(122,34,50,0) 70%),linear-gradient(to bottom,var(--ink) 0%,var(--ink) 50%,#1d0f14 100%)}
 @media (min-width:900px){#hero{background:radial-gradient(45% 60% at 74% 52%,rgba(122,34,50,.22),rgba(122,34,50,0) 70%),linear-gradient(to bottom,var(--ink) 0%,var(--ink) 50%,#1d0f14 100%)}}
@@ -743,7 +743,7 @@ footer.ft{position:relative}
         <span class="ending" id="ending" aria-live="polite">
           <span class="e on"><q>… für den ganzen Thurgau!</q><cite>Nina R.</cite></span>
           <span class="e"><q>… den ich allen weitergebe.</q><cite>Marco T.</cite></span>
-          <span class="e"><q>… mitten in Weinfelden!</q><cite>Selin A.</cite></span>
+          <span class="e"><q>… für jeden Anlass!</q><cite>Selin A.</cite></span>
         </span>
       </h1>
       <div class="score" aria-label="4,9 Sterne aus 128 Bewertungen">
@@ -1257,5 +1257,9 @@ html body #jr-back#jr-back{position:static!important;display:flex!important;widt
 .story:hover::after{content:"";display:block;position:absolute;inset:0 0 -3px 0;width:auto;height:auto;z-index:-1;margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;opacity:1;transform:none;animation:none;pointer-events:auto}
 }
 </style>
+<script id="mitternacht-22-12">/* Seite über Mitternacht offen: beim Zurückkommen frisch laden, damit «heute» stimmt; Eingetipptes bleibt */
+(function(){function t(){try{return new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Zurich'})}catch(e){return new Date().toDateString()}}var a=t();
+function p(){if(document.hidden||t()===a)return;if([].some.call(document.querySelectorAll('input,textarea'),function(e){return !/^(checkbox|radio|hidden|submit|button|range)$/.test(e.type)&&e.value&&e.value!==e.defaultValue}))return;a=t();location.reload()}
+document.addEventListener('visibilitychange',p);addEventListener('pageshow',p)})();</script>
 </body>
 </html>
