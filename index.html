@@ -993,6 +993,10 @@ const STIMMEN=[
  ["Die Wolken-Roll ist der Wahnsinn. Leicht geflämmt, warm und kalt zugleich.","Yannick O.","vor 10 Monaten"]
 ];
 // fiktiv: Mi–Fr 11:30–13:30 + 17:30–21:30, Sa 17–22, So 17–21, Mo–Di zu
+/* 25., 26.12., 1. und 2.1.: Zeiten auf Anfrage; 24. und 31.12. gewohnte Zeiten */
+var JRZ=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/Zurich'}));
+function JRA(k){var x=new Date(JRZ.getFullYear(),JRZ.getMonth(),JRZ.getDate()+k);return ['12.25','12.26','1.1','1.2'].indexOf((x.getMonth()+1)+'.'+x.getDate())>=0}
+function JRD(d){return JRA((d-JRZ.getDay()+7)%7)}
 const HOURS={0:[[17,21]],1:[],2:[],3:[[11.5,13.5],[17.5,21.5]],4:[[11.5,13.5],[17.5,21.5]],5:[[11.5,13.5],[17.5,21.5]],6:[[17,22]]};
 const DN=["So","Mo","Di","Mi","Do","Fr","Sa"], DL=["Sonntag","Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag"];
 
@@ -1226,17 +1230,18 @@ const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 (function(){ const days=$("#days"), info=$("#dayinfo"), stat=$("#status");
   const z=()=>{ const f=new Intl.DateTimeFormat("de-CH",{timeZone:"Europe/Zurich",weekday:"short",hour:"numeric",minute:"numeric",hour12:false}).formatToParts(new Date());
     const g=t=>f.find(x=>x.type===t).value; const wd=["So","Mo","Di","Mi","Do","Fr","Sa"].indexOf(g("weekday").slice(0,2)); return {d:wd<0?new Date().getDay():wd,m:+g("hour")%24*60+ +g("minute")}; };
-  const t=h=>String(Math.floor(h)).padStart(2,"0")+":"+(h%1?"30":"00"), span=d=>HOURS[d].length?HOURS[d].map(r=>t(r[0])+"–"+t(r[1])).join(" · "):"Ruhetag";
+  const t=h=>String(Math.floor(h)).padStart(2,"0")+":"+(h%1?"30":"00"), span=d=>HOURS[d].length&&JRD(d)?"Zeiten auf Anfrage":HOURS[d].length?HOURS[d].map(r=>t(r[0])+"–"+t(r[1])).join(" · "):"Ruhetag";
   const now=z(); const order=[2,3,4,5,6,0,1];
   days.innerHTML=order.map(d=>`<button aria-pressed="${d===now.d}" class="${HOURS[d].length?"":"zu"}" data-d="${d}" aria-label="${DL[d]}">${DN[d]}</button>`).join("");
   const show=d=>{ days.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.d===d)); info.innerHTML=`<b>${DL[d]}${d===now.d?" · heute":""}</b><span>${span(d)}</span>`; };
   days.addEventListener("click",e=>{ const b=e.target.closest("button"); if(b) show(+b.dataset.d); });
   show(now.d);
   const r=HOURS[now.d].find(x=>now.m>=x[0]*60&&now.m<x[1]*60);
-  if(r){ stat.className="status open"; stat.lastElementChild.textContent=`Jetzt offen · bis ${t(r[1])}`; }
+  if(HOURS[now.d].length&&JRA(0)){ stat.className="status closed"; stat.lastElementChild.textContent="Heute Zeiten auf Anfrage"; }
+  else if(r){ stat.className="status open"; stat.lastElementChild.textContent=`Jetzt offen · bis ${t(r[1])}`; }
   else{ const nx=HOURS[now.d].find(x=>now.m<x[0]*60); stat.className="status closed";
     if(nx) stat.lastElementChild.textContent=`Geschlossen · öffnet heute ${t(nx[0])}`;
-    else{ let d=now.d; for(let i=1;i<8;i++){ d=(now.d+i)%7; if(HOURS[d].length) break; } stat.lastElementChild.textContent=`Geschlossen · öffnet ${(d===(now.d+1)%7)?"morgen":DL[d]} ${t(HOURS[d][0][0])}`; } }
+    else{ let d=now.d,i=1; for(;i<8;i++){ d=(now.d+i)%7; if(HOURS[d].length) break; } stat.lastElementChild.textContent=JRA(i)?`Geschlossen · ${i===1?"morgen":DL[d]} Zeiten auf Anfrage`:`Geschlossen · öffnet ${(d===(now.d+1)%7)?"morgen":DL[d]} ${t(HOURS[d][0][0])}`; } }
 })();
 </script>
 <style id="jr-back-css">#jr-back{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 15px 9px 12px;border-radius:999px;background:rgba(22,22,24,.86);color:#fff!important;font:600 14px/1.2 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:.01em;text-decoration:none!important;box-shadow:0 6px 18px -6px rgba(0,0,0,.45),0 0 0 1px rgba(255,255,255,.14) inset;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background-color .2s ease,transform .2s ease}#jr-back:hover,#jr-back:focus-visible{background:#000;transform:translateY(-1px)}#jr-back:focus-visible{outline:2px solid #fff;outline-offset:2px}#jr-back span[aria-hidden]{font-size:16px;line-height:1}@media (max-width:600px){#jr-back{left:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));padding:8px 13px 8px 10px;font-size:13px}}@media print{#jr-back{display:none}}</style><script>(function(){var b=document.querySelector("#jr-back [data-jrb]");if(!b)return;var T={de:"Zurück zu Julia & Robin Mirku",en:"Back to Julia & Robin Mirku",fr:"Retour à Julia & Robin Mirku"};function s(){var l=(document.documentElement.lang||"de").slice(0,2).toLowerCase();b.textContent=T[l]||T.de;var a=b.parentNode;a.lang=T[l]?l:"de";a.href="https://webstudio-mirku.ch/"+(l==="en"||l==="fr"?"?lang="+l:"")+"#muster";}s();new MutationObserver(s).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});})();</script><style id="jr-weg-css">/* 16.12 Julia: nichts schwebt ueber dem Text */
